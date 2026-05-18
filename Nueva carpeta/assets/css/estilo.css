@@ -1,0 +1,324 @@
+/* ============================================
+   Tema: Dulces Suspiros - Pastelería & Catering
+   Mobile-first, colores pastel, redondeado
+   ============================================ */
+
+/* Importación de fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --rosa: #F4A2B6;
+  --rosa-oscuro: #e6859e;
+  --crema-fondo: #FDF8F5;
+  --menta: #AEE2CF;
+  --menta-oscuro: #8fceb4;
+  --chocolate: #5A3A31;
+  --chocolate-claro: #7a5449;
+  --blanco: #FFFFFF;
+  --gris-suave: #f7f3f0;
+  --sombra: 0 8px 20px rgba(0,0,0,0.05);
+  --borde-redondo: 1.5rem;
+  --borde-redondo-small: 1rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--crema-fondo);
+  color: var(--chocolate);
+  line-height: 1.5;
+  padding-bottom: 70px; /* espacio para menú inferior en móvil */
+}
+
+/* Tipografía */
+h1, h2, h3, .logo-texto {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--rosa);
+}
+
+h2 {
+  font-size: 1.75rem;
+  border-left: 5px solid var(--rosa);
+  padding-left: 0.75rem;
+  margin: 1rem 0;
+}
+
+/* Enlaces y botones */
+a {
+  text-decoration: none;
+  color: var(--chocolate);
+  transition: all 0.2s ease;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-family: 'Quicksand', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.9rem;
+  background-color: var(--blanco);
+  color: var(--chocolate);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.btn-primary {
+  background-color: var(--rosa);
+  color: white;
+}
+.btn-primary:hover {
+  background-color: var(--rosa-oscuro);
+  transform: scale(1.02);
+}
+
+.btn-secondary {
+  background-color: var(--menta);
+  color: var(--chocolate);
+}
+.btn-secondary:hover {
+  background-color: var(--menta-oscuro);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--rosa);
+  color: var(--rosa);
+}
+.btn-outline:hover {
+  background: var(--rosa);
+  color: white;
+}
+
+/* Tarjetas (cards) */
+.card {
+  background: var(--blanco);
+  border-radius: var(--borde-redondo);
+  box-shadow: var(--sombra);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  transition: transform 0.1s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Formularios */
+input, select, textarea {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid #f0e0da;
+  border-radius: var(--borde-redondo-small);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.95rem;
+  background: var(--blanco);
+  margin-bottom: 1rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(244,162,182,0.2);
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  display: block;
+  font-size: 0.85rem;
+  color: var(--chocolate-claro);
+}
+
+/* Tablas responsivas: se convierten en cards en móvil */
+.table-responsive {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #f0e0da;
+}
+
+/* En móvil, convertir tablas a bloques (para historial etc) */
+@media (max-width: 576px) {
+  table, thead, tbody, tr, th, td {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    border: 1px solid #f0e0da;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    background: var(--blanco);
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+    padding: 0.8rem;
+  }
+  td:before {
+    content: attr(data-label);
+    font-weight: bold;
+    width: 40%;
+    color: var(--rosa);
+  }
+}
+
+/* Barra de navegación inferior (mobile) */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--blanco);
+  display: flex;
+  justify-content: space-around;
+  padding: 0.6rem 0.5rem;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  border-top: 1px solid #f0e0da;
+  z-index: 1000;
+}
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.7rem;
+  color: var(--chocolate-claro);
+}
+.bottom-nav a i {
+  font-size: 1.4rem;
+  margin-bottom: 0.2rem;
+}
+.bottom-nav a.active {
+  color: var(--rosa);
+}
+
+/* Menú hamburguesa para escritorio/tablet (opcional) */
+.hamburger-menu {
+  display: none;
+  cursor: pointer;
+  font-size: 1.8rem;
+  color: var(--rosa);
+}
+.side-menu {
+  display: none;
+}
+@media (min-width: 769px) {
+  body {
+    padding-bottom: 0;
+  }
+  .bottom-nav {
+    display: none;
+  }
+  .hamburger-menu {
+    display: block;
+  }
+  /* menú lateral clásico */
+}
+
+/* Logo temporal */
+.logo-temp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.logo-temp i {
+  font-size: 2rem;
+  color: var(--rosa);
+}
+.logo-temp .logo-texto {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.logo-temp small {
+  font-size: 0.7rem;
+  display: block;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--chocolate-claro);
+}
+
+/* Layout */
+.container {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.col {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Dashboard métricas */
+.metric-card {
+  background: var(--blanco);
+  border-radius: 1.5rem;
+  padding: 1.2rem;
+  text-align: center;
+  flex: 1;
+}
+.metric-card i {
+  font-size: 2.2rem;
+  color: var(--rosa);
+}
+.metric-card .number {
+  font-size: 2rem;
+  font-weight: bold;
+  display: block;
+}
+
+/* Filtros */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--blanco);
+  padding: 1rem;
+  border-radius: 1.5rem;
+}
+.filtros input, .filtros select {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+/* Alertas */
+.alert {
+  padding: 1rem;
+  border-radius: 1rem;
+  margin: 1rem 0;
+}
+.alert-success {
+  background: var(--menta);
+  color: var(--chocolate);
+}
+.alert-danger {
+  background: #ffe0db;
+  color: #b34e3a;
+}

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Comercial - CotizaPasteles</title>
+    <style>
+        :root {
+            --rosa-pastel: #FFF0F5;
+            --rosa-principal: #FF69B4;
+            --rosa-oscuro: #C71585;
+            --gris-oxford: #2F4F4F;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--texto-oscuro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Contenedor de Diapositivas */
+        .slide-container {
+            width: 100%;
+            max-width: 1024px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--blanco);
+        }
+
+        /* Estructura Base de Diapositiva */
+        .slide {
+            width: 100%;
+            height: 576px; /* Relación aspecto 16:9 aproximada */
+            position: relative;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--blanco);
+            border-bottom: 4px solid var(--rosa-principal);
+        }
+
+        /* Encabezados de Diapositiva */
+        .slide-header h2 {
+            font-size: 2.2rem;
+            color: var(--gris-oxford);
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .slide-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--rosa-principal);
+            border-radius: 2px;
+        }
+
+        .slide-body {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .slide-footer .logo-footer {
+            font-weight: bold;
+            color: var(--rosa-principal);
+        }
+
+        /* Diapositiva 1: Portada */
+        #slide-portada {
+            background: linear-gradient(135deg, var(--rosa-pastel) 0%, #ffffff 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 8px solid var(--rosa-principal);
+        }
+        #slide-portada .logo-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        #slide-portada h1 {
+            font-size: 3.5rem;
+            color: var(--gris-oxford);
+            margin-bottom: 15px;
+        }
+        #slide-portada p {
+            font-size: 1.4rem;
+            color: #555;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* Diapositiva 2: El Problema */
+        .grid-problemas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 100%;
+        }
+        .tarjeta-problema {
+            background: #fff5f8;
+            padding: 30px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ff4d4d;
+            text-align: center;
+        }
+        .tarjeta-problema .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .tarjeta-problema h3 {
+            margin-bottom: 10px;
+            color: var(--gris-oxford);
+        }
+        .tarjeta-problema p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Diapositiva 3 y 4: Recreación de Interfaces Reales */
+        .interface-mockup {
+            width: 100%;
+            height: 340px;
+            background: #fdfdfd;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .mockup-top {
+            background: var(--gris-oxford);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .mockup-brand {
+            font-weight: bold;
+            color: var(--rosa-principal);
+        }
+        .mockup-body {
+            display: flex;
+            flex-grow: 1;
+            height: calc(100% - 40px);
+        }
+        .mockup-sidebar {
+            width: 200px;
+            background: #f4f6f8;
+            border-right: 1px solid #ddd;
+            padding: 15px 0;
+        }
+        .mockup-sidebar ul {
+            list-style: none;
+        }
+        .mockup-sidebar li {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .mockup-sidebar li.active {
+            background: var(--rosa-pastel);
+            color: var(--rosa-oscuro);
+            font-weight: bold;
+            border-left: 4px solid var(--rosa-principal);
+        }
+        .mockup-content {
+            flex-grow: 1;
+            padding: 20px;
+            background: #fff;
+            overflow-y: auto;
+        }
+
+        /* Mini Login Recreado */
+        .login-box {
+            width: 280px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .login-box button {
+            width: 100%;
+            padding: 9px;
+            background: var(--rosa-principal);
+            border: none;
+            color: white;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Tabla de costos simulada */
+        .mockup-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        .mockup-table th, .mockup-table td {
+            border: 1px solid #eee;
+            padding: 6px 10px;
+            text-align: left;
+        }
+        .mockup-table th {
+            background: #f4f6f8;
+            color: #333;
+        }
+        .badge-utilidad {
+            background: #d4edda;
+            color: #155724;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Diapositivas de Costos */
+        .split-layout {
+            display: flex;
+            width: 100%;
+            gap: 40px;
+            align-items: center;
+        }
+        .split-text {
+            flex: 1;
+        }
+        .split-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .card-precio {
+            background: linear-gradient(135deg, var(--gris-oxford) 0%, #1a3333 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-top: 5px solid var(--rosa-principal);
+        }
+        .card-precio .concepto {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--rosa-principal);
+            margin-bottom: 10px;
+        }
+        .card-precio .monto {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .card-precio ul {
+            text-align: left;
+            list-style: none;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .card-precio ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-precio ul li::before {
+            content: '✓';
+            color: var(--rosa-principal);
+            font-weight: bold;
+        }
+
+        /* Listas Estilizadas */
+        .lista-beneficios {
+            list-style: none;
+        }
+        .lista-beneficios li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            line-height: 1.5;
+        }
+        .lista-beneficios li strong {
+            color: var(--gris-oxford);
+        }
+        .bullet-icon {
+            background: var(--rosa-pastel);
+            color: var(--rosa-oscuro);
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Ajustes de impresión para simular PDF si el usuario guarda la página */
+        @media print {
+            body { padding: 0; background: white; }
+            .slide-container { box-shadow: none; margin-bottom: 0; page-break-after: always; }
+            .slide { height: 100vh; border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DIAPOSITIVA 1: PORTADA -->
+    <div class="slide-container">
+        <div class="slide" id="slide-portada">
+            <div class="logo-icon">🎂</div>
+            <h1>CotizaPasteles</h1>
+            <p>Asegura la rentabilidad de tu negocio. El sistema web de costeo de recetas y cotizaciones diseñado para el mercado repostero actual.</p>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 2: EL PROBLEMA -->
+    <div class="slide-container">
+        <div class="slide">
+            <div class="slide-header">
+                <h2>El Dolor del Negocio Repostero</h2>
+                <p>¿Por qué se pierde dinero a pesar de vender mucho?</p>
+            </div>
+            <div class="slide-body">
+                <div class="grid-problemas">
+                    <div class="tarjeta-problema">
+                        <div class="icon">⚖️</div>
+                        <h3>Precios "Al Tanteo"</h3>
+                        <p>Cobrar por tamaño de molde o por aproximación, ignorando las fluctuaciones de insumos críticos como el huevo o el azúcar.</p>
+                    </div>
+                    <div class="tarjeta-problema">
+                        <div class="icon">📉</div>
+                        <h3>La Fuga en Cocina</h3>
+                        <p>Mermas de producción, malas porciones y variaciones en las recetas que devoran silenciosamente el margen de utilidad real.</p>
+                    </div>
+                    <div class="tarjeta-problema">
+                        <div class="icon">⏱️</div>
+                        <h3>Horas en Oficina</h3>
+                        <p>Arrastrar el lápiz durante horas sumando notas de compra para poder cotizar un evento o pastel de diseño.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="logo-footer">CotizaPasteles</span>
+                <span>Diapositiva 2</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 3: ACCESO Y CONTROL -->
+    <div class="slide-container">
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Acceso Seguro y Control Total</h2>
+                <p>Infraestructura ligera y lista para usarse en mostrador o taller.</p>
+            </div>
+            <div class="slide-body split-layout">
+                <div class="split-text">
+                    <ul class="lista-beneficios">
+                        <li>
+                            <span class="bullet-icon">1</span>
+                            <div><strong>Seguridad Centralizada:</strong> Control estricto por roles (Administrador, Cajas, Producción).</div>
+                        </li>
+                        <li>
+                            <span class="bullet-icon">2</span>
+                            <div><strong>Formato Web Adaptable:</strong> Funciona sin instalaciones complejas desde computadoras, tablets o smartphones.</div>
+                        </li>
+                        <li>
+                            <span class="bullet-icon">3</span>
+                            <div><strong>Cero Fugas:</strong> Nadie altera precios ni recetas base sin autorización previa del administrador.</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="split-visual">
+                    <!-- Recreación limpia del login real solicitado -->
+                    <div class="interface-mockup" style="justify-content: center; background: #FFF0F5;">
+                        <div class="login-box">
+                            <div style="font-size: 1.5rem; margin-bottom: 10px;">🍰 Dulces Suspiros</div>
+                            <div style="font-size: 0.75rem; color:#777; margin-bottom:15px;">CotizaPasteles v1.0</div>
+                            <input type="text" value="admin" disabled>
+                            <input type="password" value="••••••••" disabled>
+                            <button type="button">Ingresar al Sistema</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="logo-footer">CotizaPasteles</span>
+                <span>Diapositiva 3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 4: RECETAS Y COSTEO -->
+    <div class="slide-container">
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Cálculo de Recetas y Costos</h2>
+                <p>Elimina el error humano. Traduce gramos directamente a dinero.</p>
+            </div>
+            <div class="slide-body split-layout">
+                <div class="split-visual">
+                    <!-- Recreación del backend de costeo -->
+                    <div class="interface-mockup">
+                        <div class="mockup-top">
+                            <span class="mockup-brand">🍰 CotizaPasteles</span>
+                            <span>Panel: Administración</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-sidebar">
+                                <ul>
+                                    <li>📦 Insumos / Almacén</li>
+                                    <li class="active">🥣 Fórmulas y Recetas</li>
+                                    <li>📋 Cotizador Express</li>
+                                    <li>📊 Reportes de Venta</li>
+                                </ul>
+                            </div>
+                            <div class="mockup-content">
+                                <h4 style="font-size:0.9rem; margin-bottom:10px; color: var(--gris-oxford);">Desglose de Costo: Pastel Fondant Estándar</h4>
+                                <table class="mockup-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Insumo</th>
+                                            <th>Cantidad</th>
+                                            <th>Costo Real</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Harina Seleccionada</td>
+                                            <td>1.20 kg</td>
+                                            <td>$26.40</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Huevo San Juan</td>
+                                            <td>18 pzas</td>
+                                            <td>$48.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fondant Premium</td>
+                                            <td>0.80 kg</td>
+                                            <td>$96.00</td>
+                                        </tr>
+                                        <tr style="font-weight:bold; background:#fff0f5;">
+                                            <td>Costo Producción</td>
+                                            <td>Total Materia Prima</td>
+                                            <td>$170.40</td>
+                                        </tr>
+                                        <tr style="font-weight:bold; background:#e6f4ea;">
+                                            <td>Sugerencia de Venta</td>
+                                            <td>Margen Utilidad (65%)</td>
+                                            <td><span class="badge-utilidad">$486.85</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="split-text">
+                    <ul class="lista-beneficios">
+                        <li>
+                            <span class="bullet-icon">✓</span>
+                            <div><strong>Costeo de Insumos Dinámico:</strong> Si el bulto de harina sube de precio, el sistema recalcula el costo de todas tus recetas en un solo clic.</div>
+                        </li>
+                        <li>
+                            <span class="bullet-icon">✓</span>
+                            <div><strong>Protección de Margen:</strong> Define tu porcentaje de utilidad deseado y el sistema bloqueará precios de venta por debajo de tu límite.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="logo-footer">CotizaPasteles</span>
+                <span>Diapositiva 4</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 5: ESQUEMA LICENCIA ANUAL -->
+    <div class="slide-container">
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Modelo Comercial 1: Licencia por Equipo (Anual)</h2>
+                <p>Ideal para negocios en crecimiento que buscan bajo costo de entrada y soporte constante.</p>
+            </div>
+            <div class="slide-body split-layout">
+                <div class="split-text">
+                    <ul class="lista-beneficios">
+                        <li>
+                            <span class="bullet-icon">💎</span>
+                            <div><strong>Inversión deducible y controlada:</strong> Un pago único al año que garantiza la última versión disponible.</div>
+                        </li>
+                        <li>
+                            <span class="bullet-icon">👥</span>
+                            <div><strong>Multiusuario:</strong> Conexión simultánea para el personal de mostrador y producción.</div>
+                        </li>
+                        <li>
+                            <span class="bullet-icon">🛠️</span>
+                            <div><strong>Soporte Incluido:</strong> Mantenimiento técnico ante fallas en base de datos o caídas de servidor durante la vigencia.</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="split-visual">
+                    <div class="card-precio">
+                        <div class="concepto">Licencia Anual</div>
+                        <div class="monto">$7,500 <span style="font-size:1.2rem;">MXN</span></div>
+                        <p style="color:var(--rosa-principal); margin-bottom:20px; font-size:0.85rem;">Al año por servidor/sucursal</p>
+                        <ul>
+                            <li>Usuarios ilimitados en red</li>
+                            <li>Actualizaciones de seguridad</li>
+                            <li>Instalación y puesta en marcha</li>
+                            <li>Soporte técnico remoto</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="logo-footer">CotizaPasteles</span>
+                <span>Diapositiva 5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 6: ESQUEMA ENTREGA TOTAL -->
+    <div class="slide-container">
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Modelo Comercial 2: Entrega Total (Llave en Mano)</h2>
+                <p>Para empresas consolidadas o sucursales múltiples que exigen autonomía absoluta.</p>
+            </div>
+            <div class="slide-body split-layout">
+                <div class="split-visual">
+                    <div class="card-precio" style="border-top-color: var(--gris-oxford); background: linear-gradient(135deg, #2b111e 0%, #1a0510 100%);">
+                        <div class="concepto" style="color: #e5a93b;">Propiedad Absoluta</div>
+                        <div class="monto" style="color: #fff;">$25,000 <span style="font-size:1.2rem;">MXN</span></div>
+                        <p style="color:#e5a93b; margin-bottom:20px; font-size:0.85rem;">Pago único definitivo</p>
+                        <ul>
+                            <li>Código fuente liberado</li>
+                            <li>Sin rentas ni anualidades</li>
+                            <li>Instalación en hosting propio</li>
+                            <li>Base de datos ilimitada propia</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="split-text">
+                    <ul class="lista-beneficios">
+                        <li>
+                            <span class="bullet-icon">📦</span>
+                            <div><strong>Activo Fijo para la Empresa:</strong> El software pasa a formar parte de los activos digitales del negocio. Sin plazos forzosos.</div>
+                        </li>
+                        <li>
+                            <span class="bullet-icon">🔒</span>
+                            <div><strong>Privacidad Total de Información:</strong> Los datos de recetas, costos de proveedores y base de clientes se almacenan en la infraestructura privada elegida por el cliente.</div>
+                        </li>
+                        <li>
+                            <span class="bullet-icon">🚀</span>
+                            <div><strong>Escalabilidad:</strong> Libertad completa para expandir a más terminales o realizar modificaciones personalizadas futuras sobre el código entregado.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="logo-footer">CotizaPasteles</span>
+                <span>Diapositiva 6</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 7: CIERRE -->
+    <div class="slide-container">
+        <div class="slide" style="background: linear-gradient(135deg, #ffffff 0%, var(--rosa-pastel) 100%); text-align: center; justify-content: center;">
+            <div style="font-size: 3rem; margin-bottom: 20px;">📊</div>
+            <h2 style="font-size: 2.5rem; color: var(--gris-oxford); margin-bottom: 15px;">Deja de adivinar tus precios</h2>
+            <p style="font-size: 1.2rem; color: #555; max-width: 600px; margin: 0 auto 30px; line-height: 1.6;">
+                Cada receta mal costeada es dinero que sale directamente de tu bolsa. Toma el control absoluto de tu producción y asegura tus utilidades hoy mismo.
+            </p>
+            <div style="display: inline-block; padding: 12px 30px; background: var(--rosa-oscuro); color: white; font-weight: bold; border-radius: 25px; box-shadow: 0 4px 15px rgba(199,21,133,0.3);">
+                Demo Disponible: cotizapasteles.sitronex.com
+            </div>
+        </div>
+    </div>
+<style>
+    .main-footer {
+        width: 100%;
+        padding: 20px 15px;
+        background-color: transparent; /* O el color de tu preferencia */
+        color: #666;
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        border-top: 1px solid #eee;
+        /* Asegura que el footer esté siempre al fondo si hay poco contenido */
+        margin-top: auto; 
+        box-sizing: border-box;
+    }
+
+    .main-footer .dev-brand {
+        font-weight: bold;
+        color: #2F4F4F; /* Gris Oxford institucional */
+    }
+
+    .main-footer .web-link {
+        color: #FF69B4; /* Rosa institucional */
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .main-footer .web-link:hover {
+        color: #C71585;
+        text-decoration: underline;
+    }
+
+    /* Ajustes para pantallas muy pequeñas (Móviles) */
+    @media (max-width: 480px) {
+        .main-footer {
+            font-size: 12px;
+            padding: 15px 10px;
+        }
+        
+        /* Permite que los emojis y el texto no se amontonen */
+        .main-footer br {
+            display: block;
+            margin-bottom: 5px;
+        }
+    }
+</style>
+
+<footer class="main-footer">
+    Desarrollado por <span class="dev-brand">MDBaja Soft</span>, con mucho amor para ❤️😊 
+    <strong>Wesley Michel</strong> 🍬🧁🍩<br>
+    © <a href="http://www.sitronex.com" class="web-link" target="_blank">www.sitronex.com</a> 
+    - Todos los derechos reservados.
+</footer>
+</body>
+</html>
